@@ -8318,7 +8318,7 @@ async function carregar(){
 
 async function chamar(acao, extra){
   var body=Object.assign({acao:acao}, extra||{});
-  var r=await cad.sb.functions.invoke('intervals-saude',{body:body});
+  var r=await cad.sb.functions.invoke('bright-service',{body:body});
   if(r.error){ var msg=r.error.message||'erro'; try{ if(r.error.context&&r.error.context.json){ var j=await r.error.context.json(); if(j&&j.error) msg=j.error; } }catch(e){} throw new Error(msg); }
   if(r.data&&r.data.error) throw new Error(r.data.error);
   return r.data;
