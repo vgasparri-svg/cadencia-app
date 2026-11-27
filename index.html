@@ -842,7 +842,7 @@
   #btnVisitante{ background:none; border:0; font-family:inherit; cursor:pointer; }
   #pillVisitante{ display:none; position:absolute; bottom:74px; right:12px; z-index:50; font-family:var(--font-display); font-weight:700; font-size:11.5px; padding:6px 12px; border-radius:100px; background:var(--safety); color:#0b0f14; border:0; cursor:pointer; }
   body.visitante #pillVisitante{ display:block; }
-  body.visitante .nav-btn[data-view="treino"], body.visitante .nav-btn[data-view="tour"], body.visitante .nav-btn[data-view="tp"], body.visitante .nav-btn[data-view="bikes"], body.visitante .nav-btn[data-view="perfil"]{ display:none; }
+  body.visitante .nav-btn[data-view="treino"], body.visitante .nav-btn[data-view="tour"], body.visitante .nav-btn[data-view="tp"], body.visitante .nav-btn[data-view="saude"], body.visitante .nav-btn[data-view="bikes"], body.visitante .nav-btn[data-view="perfil"]{ display:none; }
 
   /* botão de sair, usado dentro do Perfil */
   .btn-logout{
@@ -1051,6 +1051,80 @@
     #view-mapa{display:none;}
     #view-mapa.active{display:block;}
   }
+
+/* ===== SAÚDE:INICIO (css) ===== */
+/* ===== aba Saúde ===== */
+.saude-root{
+  --sd-surface:var(--surface,#1B2024); --sd-text:var(--text,#EDEFF1); --sd-muted:var(--text-muted,#8B939A);
+  --sd-s1:#338ced; --sd-s2:#e76624; --sd-s3:#00a888; --sd-s4:#d28e05;
+  --sd-z1:#2a6fb8; --sd-z2:#5aa3ee; --sd-z3:#b5d6fa;
+  --sd-line:rgba(255,255,255,.09);
+}
+.saude-root .sd-intro{font-size:13px;color:var(--sd-muted);line-height:1.5;margin:6px 0 10px;}
+.saude-root .sd-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 6px;}
+.saude-root .sd-ctl select,.saude-root .sd-ctl button{font:inherit;font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--sd-line);background:var(--surface-2,#232A2F);color:var(--sd-text);min-height:38px;}
+.saude-root .sd-ctl button.prim{background:var(--gold,#FFC94D);color:#14181B;border-color:transparent;font-weight:600;}
+.saude-root .sd-ctl button:disabled{opacity:.5;}
+.saude-root .sd-status{font-size:12px;color:var(--sd-muted);margin:4px 0 8px;min-height:16px;}
+.saude-root .sd-status.error{color:#eb6263;}
+.saude-root pre{font-size:11.5px;line-height:1.5;background:var(--surface-2,#232A2F);padding:10px;border-radius:10px;overflow:auto;max-height:320px;white-space:pre-wrap;}
+.saude-root .sd-leg-tags{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sd-muted);margin:6px 0 12px;}
+.saude-root .sd-sec{background:var(--surface,#1B2024);border:1px solid var(--sd-line);border-radius:14px;padding:14px;margin:0 0 14px;}
+.saude-root .sd-sec-mini{padding:10px 14px;}
+.saude-root .sd-sec h3{font-size:15px;margin:0 0 2px;}
+.saude-root .sd-sub{font-size:12px;color:var(--sd-muted);margin:0 0 10px;}
+.saude-root .sd-h4{font-size:13px;margin:12px 0 4px;font-weight:600;}
+.saude-root .sd-nota{font-size:12px;color:var(--sd-muted);margin:6px 0;line-height:1.45;}
+.saude-root .sd-vazio{font-size:13px;color:var(--sd-muted);margin:8px 0;}
+.saude-root .sd-aviso{font-size:12.5px;color:#ffc94d;margin:4px 0 6px;}
+.saude-root .sd-corr{font-size:13px;margin:2px 0 4px;}
+.saude-root .sd-cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;}
+.saude-root .sd-card{flex:1 1 96px;background:var(--surface-2,#232A2F);border-radius:12px;padding:10px 12px;min-width:96px;}
+.saude-root .sd-card-r{font-size:12px;color:var(--sd-muted);}
+.saude-root .sd-card-v{font-size:22px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums;}
+.saude-root .sd-card-v.vazio{font-size:15px;font-weight:500;color:var(--sd-muted);}
+.saude-root .sd-card-s,.saude-root .sd-card-t{font-size:12px;color:var(--sd-muted);line-height:1.4;}
+.saude-root .sd-card-t b{color:var(--sd-text);}
+.saude-root .sd-chart{margin:6px 0;}
+.saude-root .sd-box{position:relative;}
+.saude-root .sd-svg{width:100%;height:auto;display:block;touch-action:pan-y;outline:none;}
+.saude-root .sd-svg:focus-visible{outline:2px solid var(--gold,#FFC94D);outline-offset:2px;border-radius:6px;}
+.saude-root .sd-grid{stroke:var(--sd-line);stroke-width:1;}
+.saude-root .sd-zero{stroke:rgba(255,255,255,.25);stroke-width:1;}
+.saude-root .sd-ax{fill:var(--sd-muted);font-size:11px;}
+.saude-root .sd-faixa{opacity:.12;}
+.saude-root .sd-cross{stroke:var(--sd-muted);stroke-width:1;}
+.saude-root .sd-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin:2px 0 4px;}
+.saude-root .sd-leg-it{display:inline-flex;align-items:center;gap:6px;}
+.saude-root .sd-key{display:inline-block;width:14px;height:3px;border-radius:2px;}
+.saude-root .sd-key.bar{height:10px;width:10px;border-radius:2px;}
+.saude-root .sd-tip{white-space:nowrap;position:absolute;top:6px;z-index:5;pointer-events:none;background:var(--bg,#14181B);border:1px solid var(--sd-line);border-radius:10px;padding:8px 10px;font-size:12px;min-width:130px;box-shadow:0 4px 14px rgba(0,0,0,.4);}
+.saude-root .sd-tip-d{color:var(--sd-muted);margin-bottom:4px;}
+.saude-root .sd-tip-r{display:flex;align-items:center;gap:6px;}
+.saude-root .sd-tip-r b{font-variant-numeric:tabular-nums;font-size:13px;}
+.saude-root .sd-tip-r span{color:var(--sd-muted);}
+.saude-root .sd-tip-f{color:var(--sd-muted);margin-top:4px;}
+.saude-root .sd-link{background:none;border:0;color:var(--gold,#FFC94D);font-size:12px;padding:6px 0;min-height:32px;}
+.saude-root .sd-tab{max-height:240px;overflow:auto;margin:4px 0;}
+.saude-root .sd-tab table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;}
+.saude-root .sd-tab th,.saude-root .sd-tab td{padding:4px 8px;border-top:1px solid var(--sd-line);text-align:left;}
+.saude-root .sd-zbar{display:flex;gap:2px;height:22px;margin:6px 0;}
+.saude-root .sd-zseg{border-radius:4px;min-width:3px;outline:none;}
+.saude-root .sd-zseg:focus-visible{outline:2px solid var(--gold,#FFC94D);}
+.saude-root .sd-ent{margin-top:12px;border-top:1px solid var(--sd-line);padding-top:8px;}
+.saude-root .sd-ent summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--gold,#FFC94D);padding:6px 0;min-height:32px;}
+.saude-root .sd-ent h5{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--sd-muted);margin:12px 0 4px;}
+.saude-root .sd-fr{font-size:13px;line-height:1.5;margin:4px 0;}
+.saude-root .sd-cit{color:var(--sd-muted);}
+.saude-root .sd-tg{font-size:13px;}
+.saude-root .sd-src{margin:4px 0 0 16px;padding:0;font-size:12px;color:var(--sd-muted);line-height:1.45;}
+.saude-root .sd-src a{color:var(--gold,#FFC94D);}
+.saude-root .sd-pad{border-left:3px solid var(--sd-s4);background:var(--surface-2,#232A2F);padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0;font-size:13px;}
+.saude-root .sd-pad-r{font-size:12px;color:var(--sd-muted);margin-top:4px;}
+.saude-root .sd-priv{font-size:12px;color:var(--sd-muted);margin-top:14px;line-height:1.5;}
+.saude-root .sd-priv button{background:none;border:0;color:#eb6263;font-size:12px;padding:6px 0;text-decoration:underline;}
+@media (prefers-reduced-motion:no-preference){ .saude-root .sd-sec{animation:rise .35s ease both;} }
+/* ===== SAÚDE:FIM (css) ===== */
 </style>
 </head>
 <body>
@@ -1645,6 +1719,28 @@
       </div>
     </section>
 
+<!-- ===== SAÚDE:INICIO (view) ===== -->
+    <section class="view" id="view-saude">
+      <div class="section" style="padding-top:20px;">
+        <div class="section-head"><h2>Saúde</h2><span class="count">treino · sono · recuperação</span></div>
+      </div>
+      <div class="saude-root" style="padding:0 16px 24px;">
+        <p class="sd-intro">Painel educativo com os seus dados do Intervals.icu e a explicação de cada indicador. Não é diagnóstico nem orientação médica; ele compara você com você mesmo.</p>
+        <div id="saudeSemIcu" class="sd-vazio" style="display:none;">Conecte o Intervals.icu na aba Treino para ver esta aba.</div>
+        <div id="saudeControles" class="sd-ctl" style="display:none;">
+          <label for="saudePeriodo" style="font-size:12px;color:var(--text-muted);">Período</label>
+          <select id="saudePeriodo"><option value="30">30 dias</option><option value="90" selected>90 dias</option><option value="180">180 dias</option></select>
+          <button id="saudeAtualizar" class="prim" type="button">Atualizar do Intervals</button>
+          <button id="saudeVerificar" type="button">Verificar campos</button>
+        </div>
+        <div id="saudeStatus" class="sd-status" role="status"></div>
+        <pre id="saudeCampos" style="display:none;"></pre>
+        <div id="saudeConteudo"></div>
+        <p class="sd-priv">Dados de saúde: ficam num cache privado no seu usuário (ninguém mais lê). A chave do Intervals.icu fica só no servidor. <button id="saudeApagar" type="button">Apagar meus dados de saúde do app</button></p>
+      </div>
+    </section>
+<!-- ===== SAÚDE:FIM (view) ===== -->
+
     <section class="view" id="view-tp">
       <div class="section" style="padding-top:20px;">
         <div class="section-head"><h2>TrainingPeaks</h2><span class="count">treinos</span></div>
@@ -1821,6 +1917,10 @@
     <button class="nav-btn" data-view="tp">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke-linecap="round"/></svg>
       <span>TP</span>
+    </button>
+    <button class="nav-btn" data-view="saude">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7L12 21.5l7.1-7.1 1.7-1.7a5 5 0 0 0 0-7.1z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Saúde</span>
     </button>
     <button class="nav-btn" data-view="perfil">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" stroke-linecap="round"/></svg>
@@ -7554,6 +7654,741 @@ function expandirTreino(raw,ftp){
   // carrega ao abrir a aba Treino (o mapa precisa estar visível pra ter tamanho)
   document.querySelectorAll('.nav-btn[data-view="tour"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(atualizar,400);});});
 })();
+</script>
+<script>
+/* ===== SAÚDE:INICIO (js) ===== */
+/* ===== ABA SAÚDE — dashboard educativo (dados do Intervals.icu) =====
+ * - Lê só o CACHE no Supabase (RLS: cada um vê os próprios dados).
+ * - A chave do Intervals nunca passa por aqui: a Edge Function "intervals-saude" a usa.
+ * - Dia sem dado = null. Nada é preenchido com zero nem interpolado.
+ */
+(function(){
+'use strict';
+var cad = window.__cad;
+var root = document.getElementById('saudeConteudo');
+if(!root || !cad) return;
+
+/* ---------- NOMES DOS CAMPOS (NÃO CONFIRMADOS na documentação) ----------
+ * Todo nome do Intervals que o app usa está só aqui. Se o botão "Verificar campos"
+ * mostrar outro nome, é só trocar neste bloco. */
+var CAMPOS = {
+  w: { ctl:'ctl', atl:'atl', rampRate:'rampRate', fcRepouso:'restingHR', hrv:'hrv',
+       sonoSeg:'sleepSecs', notaSono:'sleepScore', readiness:'readiness', peso:'weight' },
+  a: { data:'start_date_local', tipo:'type', tempo:'moving_time', dist:'distance',
+       carga:'icu_training_load', intens:'icu_intensity', zonas:'icu_zone_times' }
+};
+/* campos em que 0 é impossível (0 = ausência, não medição) */
+var ZERO_INVALIDO = { hrv:1, fcRepouso:1, sonoSeg:1, peso:1 };
+
+var HIST_DIAS = 180;            /* quanto histórico entra nos cálculos */
+var MIN7 = 4, MIN28 = 14, MIN60 = 20;  /* mínimo de dias válidos nas janelas */
+var LIM_FAIXA = 1;              /* faixa individual = média 60d ± 1 DP (critério do app) */
+var LIM_PADRAO_DIAS = 3;        /* "3+ dias" nas regras de padrões (critério do app) */
+
+/* ---------- REFERÊNCIAS (todas conferidas em fonte indexada antes de entrar) ---------- */
+var REFS = {
+  ESC96:   { c:'Task Force of the ESC and NASPE (1996). Heart rate variability: standards of measurement, physiological interpretation, and clinical use. Circulation, 93(5), 1043–1065.', url:'https://doi.org/10.1161/01.CIR.93.5.1043', rot:'Task Force ESC/NASPE, 1996' },
+  PLEWS13: { c:'Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M (2013). Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring. Sports Medicine, 43(9), 773–781. (DOI não conferido.)', url:'https://pubmed.ncbi.nlm.nih.gov/?term=Plews+2013+Training+adaptation+and+heart+rate+variability+in+elite+endurance+athletes', rot:'Plews et al., 2013' },
+  BUCH14:  { c:'Buchheit M (2014). Monitoring training status with HR measures: do all roads lead to Rome? Frontiers in Physiology, 5, 73.', url:'https://doi.org/10.3389/fphys.2014.00073', rot:'Buchheit, 2014' },
+  BELL16:  { c:'Bellenger CR, Fuller JT, Thomson RL, Davison K, Robertson EY, Buckley JD (2016). Monitoring athletic training status through autonomic heart rate regulation: a systematic review and meta-analysis. Sports Medicine, 46(10), 1461–1486.', url:'https://doi.org/10.1007/s40279-016-0484-2', rot:'Bellenger et al., 2016' },
+  BORR08:  { c:'Borresen J, Lambert MI (2008). Autonomic control of heart rate during and after exercise: measurements and implications for monitoring training status. Sports Medicine, 38(8), 633–646.', url:'https://doi.org/10.2165/00007256-200838080-00002', rot:'Borresen & Lambert, 2008' },
+  CALV76:  { c:'Calvert TW, Banister EW, Savage MV, Bach T (1976). A systems model of the effects of training on physical performance. IEEE Transactions on Systems, Man, and Cybernetics. (Volume, páginas e DOI não conferidos; o conteúdo citado vem do texto do artigo.)', url:'https://www.math.fsu.edu/~jkimrey/journalclub/papers/11_28_2016.pdf', rot:'Calvert et al., 1976' },
+  IMPE20:  { c:'Impellizzeri FM, Tenan MS, Kempton T, Novak A, Coutts AJ (2020). Acute:chronic workload ratio: conceptual issues and fundamental pitfalls. International Journal of Sports Physiology and Performance, 15(6), 907–913. (DOI não conferido.)', url:'https://opus.lib.uts.edu.au/handle/10453/141898', rot:'Impellizzeri et al., 2020' },
+  KELL18:  { c:'Kellmann M, Bertollo M, Bosquet L, et al. (2018). Recovery and performance in sport: consensus statement. International Journal of Sports Physiology and Performance, 13(2), 240–245.', url:'https://doi.org/10.1123/ijspp.2017-0759', rot:'Kellmann et al., 2018' },
+  SEIL06:  { c:'Seiler KS, Kjerland GØ (2006). Quantifying training intensity distribution in elite endurance athletes: is there evidence for an "optimal" distribution? Scandinavian Journal of Medicine & Science in Sports, 16(1), 49–56.', url:'https://doi.org/10.1111/j.1600-0838.2004.00418.x', rot:'Seiler & Kjerland, 2006' },
+  STOG15:  { c:'Stöggl TL, Sperlich B (2015). The training intensity distribution among well-trained and elite endurance athletes. Frontiers in Physiology, 6, 295.', url:'https://doi.org/10.3389/fphys.2015.00295', rot:'Stöggl & Sperlich, 2015' },
+  AASM15:  { c:'Watson NF, Badr MS, Belenky G, et al. (2015). Recommended amount of sleep for a healthy adult: a joint consensus statement of the American Academy of Sleep Medicine and Sleep Research Society. Sleep, 38(6), 843–844.', url:'https://doi.org/10.5665/sleep.4716', rot:'Watson et al., 2015 (AASM/SRS)' },
+  MAH11:   { c:'Mah CD, Mah KE, Kezirian EJ, Dement WC (2011). The effects of sleep extension on the athletic performance of collegiate basketball players. Sleep, 34(7), 943–950.', url:'https://doi.org/10.5665/SLEEP.1132', rot:'Mah et al., 2011' },
+  FULL15:  { c:'Fullagar HHK, Skorski S, Duffield R, Hammes D, Coutts AJ, Meyer T (2015). Sleep and athletic performance: the effects of sleep loss on exercise performance, and physiological and cognitive responses to exercise. Sports Medicine, 45(2), 161–186.', url:'https://doi.org/10.1007/s40279-014-0260-0', rot:'Fullagar et al., 2015' },
+  WEAR22:  { c:'"A validation of six wearable devices for estimating sleep, heart rate and heart rate variability in healthy adults." Sensors, 2022, 22(16), 6317. (Autores não conferidos.)', url:'https://doi.org/10.3390/s22166317', rot:'Sensors, 2022 (validação de 6 dispositivos)' },
+  WEAR25:  { c:'"Validation of nocturnal resting heart rate and heart rate variability in consumer wearables." Physiological Reports, 2025, 13(16), e70527. (Autores não conferidos.)', url:'https://doi.org/10.14814/phy2.70527', rot:'Physiol Rep, 2025 (validação noturna FC/VFC)' },
+  GARM:    { c:'Garmin. Garmin Enhanced BBI (white paper do fabricante, não revisado por pares).', url:'https://www8.garmin.com/garminhealth/news/Garmin-Enhanced-BBI_Final.pdf', rot:'Garmin (fabricante)' }
+};
+
+/* ---------- utilidades ---------- */
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+function svgEl(tag, attrs){
+  var e=document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for(var k in attrs){ var v=attrs[k];
+    if((k==='fill'||k==='stroke') && typeof v==='string' && v.indexOf('var(')===0) e.style[k]=v; else e.setAttribute(k, v); }
+  return e; }
+function pad(n){ return (n<10?'0':'')+n; }
+function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseYmd(s){ var p=s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+function addDias(s, n){ var d=parseYmd(s); d.setDate(d.getDate()+n); return ymd(d); }
+function ddmm(s){ return s.slice(8,10)+'/'+s.slice(5,7); }
+function ehNum(v){ return typeof v==='number' && isFinite(v); }
+function fmt(v, casas){ return ehNum(v) ? v.toFixed(casas==null?1:casas).replace('.',',') : '—'; }
+
+/* valor válido ou null (nunca 0 inventado) */
+function limpa(v, campoChave){
+  if(!ehNum(v)) return null;
+  if(ZERO_INVALIDO[campoChave] && v===0) return null;
+  return v;
+}
+function mean(a){ var s=0,n=0; a.forEach(function(v){ if(ehNum(v)){ s+=v; n++; } }); return n? s/n : null; }
+function sd(a){ var v=a.filter(ehNum); if(v.length<2) return null; var m=mean(v), s=0; v.forEach(function(x){ s+=(x-m)*(x-m); }); return Math.sqrt(s/(v.length-1)); }
+function cont(a){ return a.filter(ehNum).length; }
+/* média móvel de n dias terminando em i; exige mínimo de dias válidos */
+function mm(arr, i, n, min){ var j0=Math.max(0,i-n+1), w=arr.slice(j0,i+1); return cont(w)>=min ? mean(w) : null; }
+function mmSerie(arr, n, min){ return arr.map(function(_,i){ return mm(arr,i,n,min); }); }
+function pearson(xs, ys){
+  var n=xs.length; if(n<3) return null;
+  var mx=mean(xs), my=mean(ys), sxy=0,sxx=0,syy=0;
+  for(var i=0;i<n;i++){ var dx=xs[i]-mx, dy=ys[i]-my; sxy+=dx*dy; sxx+=dx*dx; syy+=dy*dy; }
+  if(sxx===0||syy===0) return null;
+  return sxy/Math.sqrt(sxx*syy);
+}
+/* tendência: média dos últimos 7 dias vs últimos 28 (neutra: ±0,5 DP de 60d = critério do app) */
+function tendencia(arr){
+  var n=arr.length, a7=arr.slice(n-7), a28=arr.slice(n-28), a60=arr.slice(n-60);
+  if(cont(a7)<MIN7 || cont(a28)<MIN28) return null;
+  var m7=mean(a7), m28=mean(a28), s=cont(a60)>=MIN60? sd(a60):null, banda=s?0.5*s:0, d=m7-m28;
+  return { m7:m7, m28:m28, dir: d>banda?'sobe' : d<-banda?'desce' : 'estavel' };
+}
+function faixa(arr){ /* média 60d ± 1 DP */
+  var a60=arr.slice(arr.length-60);
+  if(cont(a60)<MIN60) return null;
+  var m=mean(a60), s=sd(a60); if(s==null) return null;
+  return { lo:m-LIM_FAIXA*s, hi:m+LIM_FAIXA*s, m:m, s:s };
+}
+
+/* ---------- estado ---------- */
+var S = { periodo:90, W:{}, A:{}, ult:null, DIAS:[], carregado:false, ocupado:false };
+var series = {};   /* séries diárias completas (HIST_DIAS) */
+
+function montarDias(){
+  var fim=ymd(new Date()), out=[];
+  for(var i=HIST_DIAS-1;i>=0;i--) out.push(addDias(fim,-i));
+  S.DIAS=out;
+}
+
+function construirSeries(){
+  var D=S.DIAS, c=CAMPOS.w;
+  function pega(chave){ return D.map(function(d){ var r=S.W[d]; return r? limpa(r[c[chave]], chave) : null; }); }
+  series.ctl=pega('ctl'); series.atl=pega('atl'); series.rampRate=pega('rampRate');
+  series.tsb=D.map(function(_,i){ return (ehNum(series.ctl[i])&&ehNum(series.atl[i]))? series.ctl[i]-series.atl[i] : null; });
+  series.fcRep=pega('fcRepouso'); series.hrv=pega('hrv'); series.nota=pega('notaSono');
+  series.readiness=pega('readiness'); series.peso=pega('peso');
+  series.sono=pega('sonoSeg').map(function(v){ return ehNum(v)? v/3600 : null; });
+  /* carga e tempo do dia (só dias COM atividade; dia sem atividade fica null) */
+  var a=CAMPOS.a;
+  series.tssDia=D.map(function(d){
+    var l=S.A[d]; if(!l||!l.length) return null;
+    var s=0,n=0; l.forEach(function(x){ var v=x[a.carga]; if(ehNum(v)){ s+=v; n++; } });
+    return n? s : null;
+  });
+}
+
+/* ---------- gráficos (SVG próprio, sem biblioteca) ---------- */
+var CORES = { s1:'var(--sd-s1)', s2:'var(--sd-s2)', s3:'var(--sd-s3)', s4:'var(--sd-s4)' };
+
+function niceTicks(lo, hi, n){
+  if(lo===hi){ lo-=1; hi+=1; }
+  var span=hi-lo, raw=span/n, mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), r=raw/mag;
+  var step=(r<1.5?1:r<3?2:r<7?5:10)*mag, t0=Math.floor(lo/step)*step, out=[];
+  for(var v=t0; v<=hi+step*0.001; v+=step) out.push(+v.toFixed(10));
+  return out;
+}
+
+/* largura útil de um gráfico, em px reais (assim o texto dos eixos não encolhe) */
+function largura(){ var w=(root.clientWidth||340)-30; return Math.max(280, Math.min(w, 860)); }
+
+/* opts: { datas:[], series:[{nome,cor,tipo:'linha'|'barra',dados:[],casas,un}], faixa:{lo,hi,nome}, zero:bool, tabelaCols } */
+function grafico(opts){
+  var wrap=el('div','sd-chart');
+  var n=opts.datas.length, W=largura(), H=220, m={l:40,r:12,t:12,b:26}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+  var vals=[]; opts.series.forEach(function(s){ s.dados.forEach(function(v){ if(ehNum(v)) vals.push(v); }); });
+  if(opts.faixa){ vals.push(opts.faixa.lo, opts.faixa.hi); }
+  var temBarra=opts.series.some(function(s){ return s.tipo==='barra'; });
+  if(temBarra || opts.zero) vals.push(0);
+  if(!vals.length){ wrap.appendChild(el('p','sd-vazio','Sem dados neste período.')); return wrap; }
+  var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals), pd=(hi-lo)*0.08||1;
+  if(!(temBarra||opts.zero) || lo<0) lo-=pd; hi+=pd;
+  if(temBarra && lo>0) lo=0;
+  var ticks=niceTicks(lo,hi,4); lo=Math.min(lo,ticks[0]); hi=Math.max(hi,ticks[ticks.length-1]);
+  function X(i){ return m.l + (i+0.5)*pw/n; }
+  function Y(v){ return m.t + (1-(v-lo)/(hi-lo))*ph; }
+
+  /* legenda (sempre que há >= 2 séries ou faixa) */
+  var leg=el('div','sd-leg');
+  if(opts.series.length>=2 || opts.faixa){
+    opts.series.forEach(function(s){ var it=el('span','sd-leg-it'); var k=el('i','sd-key'); k.style.background=s.cor; if(s.tipo==='barra') k.className='sd-key bar'; it.appendChild(k); it.appendChild(document.createTextNode(s.nome)); leg.appendChild(it); });
+    if(opts.faixa){ var it=el('span','sd-leg-it'); var k=el('i','sd-key bar'); k.style.background=opts.faixa.cor||opts.series[0].cor; k.style.opacity='.25'; it.appendChild(k); it.appendChild(document.createTextNode(opts.faixa.nome)); leg.appendChild(it); }
+    wrap.appendChild(leg);
+  }
+
+  var box=el('div','sd-box');
+  var svg=svgEl('svg',{viewBox:'0 0 '+W+' '+H, class:'sd-svg', role:'img', tabindex:'0', 'aria-label':opts.aria||'Gráfico'});
+  /* grade + eixo y */
+  ticks.forEach(function(t){
+    var y=Y(t);
+    svg.appendChild(svgEl('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,class:'sd-grid'}));
+    var tx=svgEl('text',{x:m.l-6,y:y+4,'text-anchor':'end',class:'sd-ax'}); tx.textContent=(Math.abs(t)>=1000? Math.round(t) : (Math.round(t*10)/10)).toString().replace('.',','); svg.appendChild(tx);
+  });
+  /* eixo x */
+  var passo=Math.max(1,Math.ceil(n/Math.max(2,Math.floor(pw/64))));
+  for(var i=0;i<n;i+=passo){ var tx=svgEl('text',{x:X(i),y:H-8,'text-anchor':'middle',class:'sd-ax'}); tx.textContent=opts.rotX? opts.rotX[i] : ddmm(opts.datas[i]); svg.appendChild(tx); }
+  /* faixa */
+  if(opts.faixa){ svg.appendChild(svgEl('rect',{x:m.l,y:Y(opts.faixa.hi),width:pw,height:Math.max(0,Y(opts.faixa.lo)-Y(opts.faixa.hi)),class:'sd-faixa',fill:opts.faixa.cor||opts.series[0].cor})); }
+  /* zero de referência */
+  if((opts.zero||lo<0) && lo<0 && hi>0) svg.appendChild(svgEl('line',{x1:m.l,x2:W-m.r,y1:Y(0),y2:Y(0),class:'sd-zero'}));
+  /* barras */
+  var bw=Math.max(1.5, Math.min(24, pw/n-2));
+  opts.series.forEach(function(s){
+    if(s.tipo!=='barra') return;
+    s.dados.forEach(function(v,i){
+      if(!ehNum(v)) return;
+      var x=X(i)-bw/2, y0=Y(0<lo?lo:0), y1=Y(v), top=Math.min(y0,y1), h=Math.abs(y0-y1);
+      if(h<0.5) h=0.5;
+      var r=Math.min(4,bw/2,h), d;
+      if(v>=0) d='M'+x+','+(top+h)+'V'+(top+r)+'Q'+x+','+top+' '+(x+r)+','+top+'H'+(x+bw-r)+'Q'+(x+bw)+','+top+' '+(x+bw)+','+(top+r)+'V'+(top+h)+'Z';
+      else d='M'+x+','+top+'V'+(top+h-r)+'Q'+x+','+(top+h)+' '+(x+r)+','+(top+h)+'H'+(x+bw-r)+'Q'+(x+bw)+','+(top+h)+' '+(x+bw)+','+(top+h-r)+'V'+top+'Z';
+      svg.appendChild(svgEl('path',{d:d,fill:s.cor}));
+    });
+  });
+  /* linhas (quebram nos nulos) */
+  opts.series.forEach(function(s){
+    if(s.tipo==='barra') return;
+    var d='', pen=false, ultimo=-1;
+    s.dados.forEach(function(v,i){
+      if(!ehNum(v)){ pen=false; return; }
+      d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1); pen=true; ultimo=i;
+    });
+    if(d) svg.appendChild(svgEl('path',{d:d,fill:'none',stroke:s.cor,'stroke-width':s.fino?1.25:2,'stroke-linejoin':'round','stroke-linecap':'round',opacity:s.fino?0.7:1}));
+    /* pontos isolados (entre nulos) ficariam invisíveis: desenha um ponto pequeno */
+    s.dados.forEach(function(v,i){
+      if(!ehNum(v)) return;
+      var ant=i>0&&ehNum(s.dados[i-1]), prox=i<n-1&&ehNum(s.dados[i+1]);
+      if(!ant&&!prox&&i!==ultimo) svg.appendChild(svgEl('circle',{cx:X(i),cy:Y(v),r:2.5,fill:s.cor}));
+    });
+    if(ultimo>=0 && !s.fino){ svg.appendChild(svgEl('circle',{cx:X(ultimo),cy:Y(s.dados[ultimo]),r:4,fill:s.cor,stroke:'var(--sd-surface)','stroke-width':2})); }
+  });
+  /* crosshair + tooltip */
+  var cross=svgEl('line',{y1:m.t,y2:m.t+ph,class:'sd-cross',visibility:'hidden'});
+  svg.appendChild(cross);
+  var tip=el('div','sd-tip'); tip.style.display='none';
+  var idx=-1;
+  function mostrar(i){
+    i=Math.max(0,Math.min(n-1,i)); idx=i;
+    cross.setAttribute('x1',X(i)); cross.setAttribute('x2',X(i)); cross.setAttribute('visibility','visible');
+    tip.textContent=''; tip.appendChild(el('div','sd-tip-d', opts.rotTip? opts.rotTip[i] : ddmm(opts.datas[i])));
+    opts.series.forEach(function(s){
+      var r=el('div','sd-tip-r'), k=el('i','sd-key'); k.style.background=s.cor; if(s.tipo==='barra') k.className='sd-key bar';
+      r.appendChild(k); r.appendChild(el('b',null, ehNum(s.dados[i])? fmt(s.dados[i], s.casas)+(s.un?' '+s.un:'') : 'sem dado')); r.appendChild(el('span',null,' '+s.nome)); tip.appendChild(r);
+    });
+    if(opts.faixa){ tip.appendChild(el('div','sd-tip-f', opts.faixa.nome+': '+fmt(opts.faixa.lo,opts.faixa.casas)+' – '+fmt(opts.faixa.hi,opts.faixa.casas))); }
+    tip.style.display='block';
+    var pct=X(i)/W; tip.style.left=(pct*100)+'%'; tip.style.transform=pct>0.6?'translateX(-105%)':'translateX(8px)';
+  }
+  function esconder(){ cross.setAttribute('visibility','hidden'); tip.style.display='none'; idx=-1; }
+  var ov=svgEl('rect',{x:m.l,y:m.t,width:pw,height:ph,fill:'transparent'});
+  ov.addEventListener('pointermove', function(ev){
+    var r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)/r.width*W;
+    mostrar(Math.floor((px-m.l)/pw*n));
+  });
+  ov.addEventListener('pointerleave', esconder);
+  svg.addEventListener('keydown', function(ev){
+    if(ev.key==='ArrowLeft'){ mostrar(idx<0? n-1 : idx-1); ev.preventDefault(); }
+    else if(ev.key==='ArrowRight'){ mostrar(idx<0? 0 : idx+1); ev.preventDefault(); }
+    else if(ev.key==='Escape') esconder();
+  });
+  svg.addEventListener('blur', esconder);
+  svg.appendChild(ov);
+  box.appendChild(svg); box.appendChild(tip); wrap.appendChild(box);
+
+  /* tabela (acessibilidade: tudo que o gráfico mostra, sem passar o mouse) */
+  var bt=el('button','sd-link','Ver tabela'); bt.type='button';
+  var tb=el('div','sd-tab'); tb.style.display='none';
+  bt.addEventListener('click', function(){
+    if(tb.style.display==='none'){
+      if(!tb.firstChild){
+        var t=el('table'), th=el('tr'); th.appendChild(el('th',null,opts.rotColuna||'Dia'));
+        opts.series.forEach(function(s){ th.appendChild(el('th',null,s.nome+(s.un?' ('+s.un+')':''))); }); t.appendChild(th);
+        for(var i=n-1;i>=0;i--){
+          var tr=el('tr'); tr.appendChild(el('td',null,opts.rotTip? opts.rotTip[i] : ddmm(opts.datas[i])));
+          opts.series.forEach(function(s){ tr.appendChild(el('td',null, ehNum(s.dados[i])? fmt(s.dados[i],s.casas) : '—')); }); t.appendChild(tr);
+        }
+        tb.appendChild(t);
+      }
+      tb.style.display='block'; bt.textContent='Esconder tabela';
+    } else { tb.style.display='none'; bt.textContent='Ver tabela'; }
+  });
+  wrap.appendChild(bt); wrap.appendChild(tb);
+  return wrap;
+}
+
+/* dispersão: pontos {x,y,rot}; hover pelo ponto mais próximo */
+function dispersao(o){
+  var wrap=el('div','sd-chart'), W=largura(),H=250,m={l:46,r:12,t:12,b:36}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+  var P=o.pontos;
+  if(!P.length){ wrap.appendChild(el('p','sd-vazio','Sem pares de dados no período.')); return wrap; }
+  var xs=P.map(function(p){return p.x;}), ys=P.map(function(p){return p.y;});
+  function ext(a){ var lo=Math.min.apply(null,a), hi=Math.max.apply(null,a), pd=(hi-lo)*0.08||1; return [lo-pd,hi+pd]; }
+  var ex=ext(xs), ey=ext(ys);
+  function X(v){ return m.l+(v-ex[0])/(ex[1]-ex[0])*pw; } function Y(v){ return m.t+(1-(v-ey[0])/(ey[1]-ey[0]))*ph; }
+  var box=el('div','sd-box'), svg=svgEl('svg',{viewBox:'0 0 '+W+' '+H,class:'sd-svg',role:'img','aria-label':o.aria});
+  niceTicks(ey[0],ey[1],4).forEach(function(t){ if(t<ey[0]||t>ey[1]) return; svg.appendChild(svgEl('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:'sd-grid'})); var tx=svgEl('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end',class:'sd-ax'}); tx.textContent=String(Math.round(t*10)/10).replace('.',','); svg.appendChild(tx); });
+  niceTicks(ex[0],ex[1],5).forEach(function(t){ if(t<ex[0]||t>ex[1]) return; var tx=svgEl('text',{x:X(t),y:H-16,'text-anchor':'middle',class:'sd-ax'}); tx.textContent=String(Math.round(t*10)/10).replace('.',','); svg.appendChild(tx); });
+  var lx=svgEl('text',{x:m.l+pw/2,y:H-2,'text-anchor':'middle',class:'sd-ax'}); lx.textContent=o.xlab; svg.appendChild(lx);
+  var ly=svgEl('text',{x:12,y:m.t+ph/2,'text-anchor':'middle',class:'sd-ax',transform:'rotate(-90 12 '+(m.t+ph/2)+')'}); ly.textContent=o.ylab; svg.appendChild(ly);
+  var ring=svgEl('circle',{r:7,fill:'none',stroke:'var(--sd-text)','stroke-width':2,visibility:'hidden'});
+  P.forEach(function(p){ svg.appendChild(svgEl('circle',{cx:X(p.x),cy:Y(p.y),r:4,fill:'var(--sd-s1)',stroke:'var(--sd-surface)','stroke-width':2,opacity:0.9})); });
+  svg.appendChild(ring);
+  var tip=el('div','sd-tip'); tip.style.display='none';
+  var ov=svgEl('rect',{x:0,y:0,width:W,height:H,fill:'transparent'});
+  ov.addEventListener('pointermove',function(ev){
+    var r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)/r.width*W, py=(ev.clientY-r.top)/r.height*H, best=-1, bd=1e9;
+    P.forEach(function(p,i){ var d=Math.pow(X(p.x)-px,2)+Math.pow(Y(p.y)-py,2); if(d<bd){bd=d;best=i;} });
+    if(best<0||bd>60*60){ ring.setAttribute('visibility','hidden'); tip.style.display='none'; return; }
+    var p=P[best]; ring.setAttribute('cx',X(p.x)); ring.setAttribute('cy',Y(p.y)); ring.setAttribute('visibility','visible');
+    tip.textContent=''; tip.appendChild(el('div','sd-tip-d',p.rot));
+    tip.appendChild(el('div','sd-tip-r',o.xlab+': '+fmt(p.x,o.cx))); tip.appendChild(el('div','sd-tip-r',o.ylab+': '+fmt(p.y,o.cy)));
+    tip.style.display='block'; var pc=X(p.x)/W; tip.style.left=(pc*100)+'%'; tip.style.top=(Y(p.y)/H*100)+'%'; tip.style.transform=pc>0.6?'translate(-105%,-50%)':'translate(10px,-50%)';
+  });
+  ov.addEventListener('pointerleave',function(){ ring.setAttribute('visibility','hidden'); tip.style.display='none'; });
+  svg.appendChild(ov); box.appendChild(svg); box.appendChild(tip); wrap.appendChild(box);
+  var bt=el('button','sd-link','Ver tabela'); bt.type='button'; var tb=el('div','sd-tab'); tb.style.display='none';
+  bt.addEventListener('click',function(){
+    if(tb.style.display==='none'){ if(!tb.firstChild){ var t=el('table'),th=el('tr'); ['Dia',o.xlab,o.ylab].forEach(function(h){th.appendChild(el('th',null,h));}); t.appendChild(th); P.forEach(function(p){ var tr=el('tr'); tr.appendChild(el('td',null,p.rot)); tr.appendChild(el('td',null,fmt(p.x,o.cx))); tr.appendChild(el('td',null,fmt(p.y,o.cy))); t.appendChild(tr); }); tb.appendChild(t); } tb.style.display='block'; bt.textContent='Esconder tabela'; }
+    else { tb.style.display='none'; bt.textContent='Ver tabela'; }
+  });
+  wrap.appendChild(bt); wrap.appendChild(tb);
+  return wrap;
+}
+
+/* ---------- bloco "Entenda" ---------- */
+var TAG = { obs:['🟦','Dado observado'], ref:['🟩','Interpretação baseada em referência'], lim:['🟧','Limitação do dado'] };
+/* ent: { oque:[[tag,txt,refs]], mede:[...], interp:[...], rel:[...], fontes:[ids] } */
+function entenda(ent){
+  var d=el('details','sd-ent'), s=el('summary',null,'Entenda'); d.appendChild(s);
+  var secs=[['O que é','oque'],['O que mede','mede'],['Como é interpretado','interp'],['Como se relaciona com os outros','rel']];
+  secs.forEach(function(p){
+    var arr=ent[p[1]]; if(!arr||!arr.length) return;
+    d.appendChild(el('h5',null,p[0]));
+    arr.forEach(function(f){
+      var pr=el('p','sd-fr'); var tg=el('span','sd-tg',TAG[f[0]][0]); tg.title=TAG[f[0]][1]; tg.setAttribute('role','img'); tg.setAttribute('aria-label',TAG[f[0]][1]);
+      pr.appendChild(tg); pr.appendChild(document.createTextNode(' '+f[1]));
+      if(f[2]&&f[2].length){ var c=el('span','sd-cit',' ('+f[2].map(function(id){ return REFS[id].rot; }).join('; ')+')'); pr.appendChild(c); }
+      d.appendChild(pr);
+    });
+  });
+  var ids=[]; ['oque','mede','interp','rel'].forEach(function(k){ (ent[k]||[]).forEach(function(f){ (f[2]||[]).forEach(function(id){ if(ids.indexOf(id)<0) ids.push(id); }); }); });
+  if(ids.length){
+    d.appendChild(el('h5',null,'Fonte'));
+    var ul=el('ul','sd-src');
+    ids.forEach(function(id){ var li=el('li'); li.appendChild(document.createTextNode(REFS[id].c+' ')); var a=el('a',null,'link'); a.href=REFS[id].url; a.target='_blank'; a.rel='noopener noreferrer'; li.appendChild(a); ul.appendChild(li); });
+    d.appendChild(ul);
+  } else { d.appendChild(el('h5',null,'Fonte')); d.appendChild(el('p','sd-fr','Esta seção mostra apenas os dados do Intervals.icu e cálculos do próprio app.')); }
+  return d;
+}
+
+/* ---------- cartão de valor atual + tendência ---------- */
+function ultimoValido(arr){ for(var i=arr.length-1;i>=0;i--) if(ehNum(arr[i])) return {v:arr[i], i:i}; return null; }
+function cartao(rot, arr, casas, un){
+  var c=el('div','sd-card'), u=ultimoValido(arr);
+  c.appendChild(el('div','sd-card-r',rot));
+  var vl=el('div','sd-card-v');
+  if(!u){ vl.textContent='sem dado'; vl.className+=' vazio'; c.appendChild(vl); return c; }
+  vl.textContent=fmt(u.v,casas)+(un?' '+un:''); c.appendChild(vl);
+  var atras=arr.length-1-u.i;
+  c.appendChild(el('div','sd-card-s', atras===0? 'hoje' : 'há '+atras+(atras===1?' dia':' dias')+' ('+ddmm(S.DIAS[u.i])+')'));
+  var t=tendencia(arr);
+  var tr=el('div','sd-card-t');
+  if(!t) tr.textContent='tendência: dados insuficientes (precisa de '+MIN7+' dias nos últimos 7 e '+MIN28+' nos últimos 28)';
+  else { var seta=t.dir==='sobe'?'↑':t.dir==='desce'?'↓':'→'; var txt=t.dir==='sobe'?'subindo':t.dir==='desce'?'caindo':'estável';
+    var s=el('b',null,seta+' '+txt); tr.appendChild(s); tr.appendChild(document.createTextNode(' · 7d: '+fmt(t.m7,casas)+' vs 28d: '+fmt(t.m28,casas))); }
+  c.appendChild(tr);
+  return c;
+}
+
+function secao(titulo, sub){
+  var s=el('section','sd-sec'); s.appendChild(el('h3',null,titulo)); if(sub) s.appendChild(el('p','sd-sub',sub)); return s;
+}
+
+/* janela de visualização */
+function janela(){ var n=S.periodo; return { ini:HIST_DIAS-n, n:n }; }
+function fatia(arr){ var j=janela(); return arr.slice(j.ini); }
+function datasJ(){ return fatia(S.DIAS); }
+
+/* ---------- seções ---------- */
+function secCarga(){
+  var s=secao('1. Carga de treino','CTL (fitness), ATL (fadiga) e TSB (forma).');
+  var g=el('div','sd-cards');
+  g.appendChild(cartao('CTL · fitness',series.ctl,1)); g.appendChild(cartao('ATL · fadiga',series.atl,1)); g.appendChild(cartao('TSB · forma',series.tsb,1));
+  s.appendChild(g);
+  s.appendChild(grafico({ aria:'CTL, ATL e TSB no período', datas:datasJ(), zero:true, series:[
+    {nome:'CTL (fitness)',cor:CORES.s1,tipo:'linha',dados:fatia(series.ctl),casas:1},
+    {nome:'ATL (fadiga)',cor:CORES.s2,tipo:'linha',dados:fatia(series.atl),casas:1},
+    {nome:'TSB (forma = CTL − ATL)',cor:CORES.s3,tipo:'linha',dados:fatia(series.tsb),casas:1} ]}));
+  var u=ultimoValido(series.ctl), ua=ultimoValido(series.atl), ut=ultimoValido(series.tsb);
+  var obs = (u&&ua&&ut)? 'Valores mais recentes: CTL '+fmt(u.v,1)+', ATL '+fmt(ua.v,1)+', TSB '+fmt(ut.v,1)+' (TSB = CTL − ATL, calculado pelo app).' : 'Ainda não há CTL e ATL juntos para calcular o TSB.';
+  s.appendChild(entenda({
+    oque:[['obs',obs],['lim','Os nomes ctl e atl vêm do Intervals.icu; o app mostra os valores que o Intervals devolve e não recalcula CTL nem ATL.']],
+    mede:[['ref','Modelos fitness–fatigue descrevem o desempenho como relacionado à diferença entre uma função de aptidão (fitness) e uma de fadiga, ambas alimentadas pelo treino.',['CALV76']]],
+    interp:[['obs','TSB = CTL − ATL: valor negativo significa ATL acima de CTL (carga recente maior que a carga crônica); positivo, o contrário.'],
+            ['ref','O consenso sobre recuperação trata o equilíbrio entre estresse (carga de treino e de vida) e recuperação como essencial para manter o desempenho, e recomenda monitorar a recuperação de forma sistemática.',['KELL18']],
+            ['lim','O app não transforma o TSB em "risco de lesão": o uso da razão carga aguda:crônica (ACWR) como preditor de lesão é criticado por problemas conceituais e estatísticos, e o TSB também compara carga aguda com crônica.',['IMPE20']],
+            ['lim','Se uma atividade não foi registrada no Intervals, ela não entra na carga.']],
+    rel:[['ref','Medidas de frequência cardíaca não informam todos os aspectos de bem-estar, fadiga e desempenho; vale combiná-las com o registro de treino e com questionários.',['BUCH14']],
+         ['obs','Por isso este painel põe lado a lado carga, sono, VFC e FC de repouso.']]
+  }));
+  return s;
+}
+
+function semanas(){
+  var D=datasJ(), mapa={}, ordem=[], a=CAMPOS.a;
+  D.forEach(function(d){
+    var dt=parseYmd(d), dow=(dt.getDay()+6)%7, seg=addDias(d,-dow);
+    if(!mapa[seg]){ mapa[seg]={seg:seg,h:null,tss:null,ativ:0,dias:0}; ordem.push(seg); }
+    var w=mapa[seg]; w.dias++;
+    (S.A[d]||[]).forEach(function(x){
+      w.ativ++;
+      if(ehNum(x[a.tempo])){ w.h=(w.h||0)+x[a.tempo]/3600; }
+      if(ehNum(x[a.carga])){ w.tss=(w.tss||0)+x[a.carga]; }
+    });
+  });
+  return ordem.map(function(k){ return mapa[k]; });
+}
+
+function zonasSeg(x){
+  var z=x[CAMPOS.a.zonas]; if(!Array.isArray(z)) return null;
+  var out={}, achou=false;
+  z.forEach(function(it,i){
+    var id,secs;
+    if(it&&typeof it==='object'){ id=String(it.id==null?'':it.id); secs=it.secs; }
+    else { id='Z'+(i+1); secs=it; }
+    var mt=/^Z(\d+)$/i.exec(id);
+    if(mt && ehNum(secs) && secs>0){ var k=+mt[1]; out[k]=(out[k]||0)+secs; achou=true; }
+  });
+  return achou? out : null;
+}
+
+function secVolume(){
+  var s=secao('2. Volume e intensidade','Horas e carga (TSS) por semana; distribuição do tempo por zona.');
+  var sem=semanas();
+  var rot=sem.map(function(w){ return ddmm(w.seg); });
+  var rotTip=sem.map(function(w,i){ var parcial=(i===0&&w.dias<7)||(i===sem.length-1&&w.seg>addDias(ymd(new Date()),-6)); return 'semana de '+ddmm(w.seg)+(parcial?' (parcial)':''); });
+  var wrapH=el('div'); wrapH.appendChild(el('h4','sd-h4','Horas por semana'));
+  wrapH.appendChild(grafico({aria:'Horas por semana',datas:sem.map(function(w){return w.seg;}),rotX:rot,rotTip:rotTip,rotColuna:'Semana',series:[{nome:'Horas',cor:CORES.s1,tipo:'barra',dados:sem.map(function(w){return w.h;}),casas:1,un:'h'}]}));
+  var wrapT=el('div'); wrapT.appendChild(el('h4','sd-h4','Carga (TSS) por semana'));
+  wrapT.appendChild(grafico({aria:'TSS por semana',datas:sem.map(function(w){return w.seg;}),rotX:rot,rotTip:rotTip,rotColuna:'Semana',series:[{nome:'TSS',cor:CORES.s2,tipo:'barra',dados:sem.map(function(w){return w.tss;}),casas:0}]}));
+  s.appendChild(wrapH); s.appendChild(wrapT);
+  s.appendChild(el('p','sd-nota','Semana sem atividade registrada aparece vazia (sem dado), não como zero. Semanas parciais estão marcadas na tabela e no balão.'));
+
+  /* zonas */
+  s.appendChild(el('h4','sd-h4','Tempo por zona'));
+  var f=0,m=0,h=0,comZ=0,tot=0;
+  datasJ().forEach(function(d){ (S.A[d]||[]).forEach(function(x){ tot++; var z=zonasSeg(x); if(!z) return; comZ++; Object.keys(z).forEach(function(k){ k=+k; if(k<=2) f+=z[k]; else if(k===3) m+=z[k]; else h+=z[k]; }); }); });
+  var T=f+m+h;
+  if(!T){ s.appendChild(el('p','sd-vazio', tot? 'As atividades do período não trazem tempo por zona num formato que o app reconheça. Use "Verificar campos" (no topo) para ver como o Intervals manda esse campo.' : 'Sem atividades no período.')); }
+  else {
+    var barra=el('div','sd-zbar'); barra.setAttribute('role','img'); barra.setAttribute('aria-label','Distribuição do tempo por zona');
+    var seg=[['Fácil (Z1–Z2)',f,'var(--sd-z1)'],['Moderado (Z3)',m,'var(--sd-z2)'],['Forte (Z4+)',h,'var(--sd-z3)']];
+    seg.forEach(function(q){ if(!q[1]) return; var b=el('div','sd-zseg'); b.style.flexGrow=q[1]; b.style.background=q[2]; b.tabIndex=0; b.title=q[0]+': '+fmt(q[1]/3600,1)+' h ('+fmt(q[1]/T*100,0)+'%)'; barra.appendChild(b); });
+    s.appendChild(barra);
+    var lg=el('div','sd-leg');
+    seg.forEach(function(q){ var it=el('span','sd-leg-it'); var k=el('i','sd-key bar'); k.style.background=q[2]; it.appendChild(k); it.appendChild(document.createTextNode(q[0]+' — '+fmt(q[1]/3600,1)+' h · '+fmt(q[1]/T*100,0)+'%')); lg.appendChild(it); });
+    s.appendChild(lg);
+    s.appendChild(el('p','sd-nota',comZ+' de '+tot+' atividades do período trazem tempo por zona.'));
+  }
+  s.appendChild(entenda({
+    oque:[['obs', sem.length? 'No período há '+sem.length+' semanas; veja o gráfico para horas e TSS de cada uma.' : 'Sem semanas no período.']],
+    mede:[['ref','Estudos de distribuição de intensidade classificam o treino em três zonas delimitadas pelos limiares ventilatórios VT1 e VT2.',['SEIL06']]],
+    interp:[['ref','Em atletas de elite de endurance, o tempo gasto na intensidade do limiar de lactato é surpreendentemente pequeno.',['SEIL06']],
+            ['ref','Revisões descrevem cerca de 80% do treino de atletas de elite em baixa intensidade (< 2 mmol/L de lactato).',['STOG15']],
+            ['lim','Os estudos são com atletas de elite; não definem uma meta para quem treina fora do alto rendimento.'],
+            ['lim','As faixas "Z1–Z2 / Z3 / Z4+" deste app agrupam as zonas do Intervals (baseadas no seu FTP/FC), não os limiares de lactato dos estudos: a comparação é aproximada.']],
+    rel:[['obs','Volume e intensidade alimentam a carga (seção 1), que por sua vez costuma aparecer na VFC e na FC de repouso (seções 4 e 5).']]
+  }));
+  return s;
+}
+
+function secSono(){
+  var s=secao('3. Sono','Horas por noite e média móvel de 7 dias.');
+  var g=el('div','sd-cards'); g.appendChild(cartao('Sono · horas',series.sono,1,'h'));
+  var temNota=cont(series.nota)>0; if(temNota) g.appendChild(cartao('Nota de sono',series.nota,0));
+  s.appendChild(g);
+  var mm7=mmSerie(series.sono,7,MIN7);
+  s.appendChild(grafico({aria:'Horas de sono por noite',datas:datasJ(),series:[
+    {nome:'Horas por noite',cor:CORES.s1,tipo:'barra',dados:fatia(series.sono),casas:1,un:'h'},
+    {nome:'Média móvel 7d',cor:CORES.s2,tipo:'linha',dados:fatia(mm7),casas:1,un:'h'}]}));
+  if(temNota){ s.appendChild(el('h4','sd-h4','Nota de sono')); s.appendChild(grafico({aria:'Nota de sono',datas:datasJ(),series:[{nome:'Nota',cor:CORES.s3,tipo:'linha',dados:fatia(series.nota),casas:0}]})); }
+  else s.appendChild(el('p','sd-nota','A nota de sono (sleepScore) não veio preenchida no período, então não é mostrada.'));
+  var u=ultimoValido(mm7);
+  s.appendChild(entenda({
+    oque:[['obs', u? 'Média dos últimos 7 dias: '+fmt(u.v,1)+' h por noite (precisa de ao menos '+MIN7+' noites com dado na janela).' : 'Ainda não há 7 dias com noites suficientes para a média.']],
+    mede:[['lim','Mede o tempo de sono registrado pelo dispositivo que alimenta o Intervals; não mede a qualidade do sono nem as fases.']],
+    interp:[['ref','O consenso da AASM/SRS recomenda que adultos durmam 7 horas ou mais por noite, de forma regular, para promover saúde ideal.',['AASM15']],
+            ['ref','Em basquetebolistas universitários, estender o tempo de sono por várias semanas melhorou medidas específicas de desempenho; a própria equipe aponta que a amostra foi pequena.',['MAH11']],
+            ['ref','Em atletas, a revisão de Fullagar e colaboradores relata que poucos estudos mostram queda do desempenho esportivo específico com perda de sono, e que a relação ainda exige mais pesquisa.',['FULL15']],
+            ['lim','Comparado com polissonografia, um relógio Garmin (Forerunner 245) concordou 89% (κ = 0,35) na separação sono/vigília e 50% (κ = 0,25) na identificação das fases. Por isso o app mostra duração, não fases.',['WEAR22']]],
+    rel:[['obs','A seção 7 cruza horas de sono com a VFC do dia seguinte, usando os seus próprios dados.']]
+  }));
+  return s;
+}
+
+function secVFC(){
+  var s=secao('4. VFC (HRV)','Valor diário, média móvel de 7 dias e a sua faixa individual.');
+  var g=el('div','sd-cards'); g.appendChild(cartao('VFC',series.hrv,0,'ms')); s.appendChild(g);
+  var fx=faixa(series.hrv), mm7=mmSerie(series.hrv,7,MIN7);
+  s.appendChild(grafico({aria:'VFC diária, média 7 dias e faixa individual',datas:datasJ(),
+    faixa: fx? {lo:fx.lo,hi:fx.hi,nome:'Faixa individual (média 60d ± 1 DP)',casas:0,cor:CORES.s1}:null,
+    series:[{nome:'VFC diária',cor:CORES.s1,tipo:'linha',dados:fatia(series.hrv),casas:0,fino:true},
+            {nome:'Média móvel 7d',cor:CORES.s2,tipo:'linha',dados:fatia(mm7),casas:0}]}));
+  if(!fx) s.appendChild(el('p','sd-nota','Faixa individual: precisa de ao menos '+MIN60+' dias com VFC nos últimos 60.'));
+  var u=ultimoValido(series.hrv);
+  s.appendChild(entenda({
+    oque:[['obs', u? 'Último valor: '+fmt(u.v,0)+' ms em '+ddmm(S.DIAS[u.i])+'.' : 'Sem valor de VFC no histórico.'],
+          ['ref','A variabilidade da frequência cardíaca (VFC) é a oscilação do intervalo entre batimentos consecutivos.',['ESC96']]],
+    mede:[['ref','Um grupo de trabalho da sociedade europeia e da norte-americana de cardiologia padronizou nomenclatura, métodos de medida e interpretação fisiológica da VFC.',['ESC96']],
+          ['lim','O Intervals devolve o campo hrv; o app não confirmou qual métrica ele representa (por exemplo RMSSD). Compare sempre com os seus próprios valores, não com os de outra pessoa.']],
+    interp:[['ref','A VFC é frequentemente considerada uma ferramenta conveniente e não invasiva para acompanhar a adaptação individual ao treino.',['PLEWS13']],
+            ['ref','Achados contraditórios na literatura vêm, em boa parte, de inconsistências de método e de interpretação; também já se observaram mudanças contrárias às esperadas. A recomendação é usar a VFC junto de registros de treino e questionários.',['BUCH14']],
+            ['ref','Uma revisão sistemática com meta-análise (27 estudos; 24 na meta-análise) avaliou como medidas autonômicas da FC mudam com adaptações positivas e negativas ao treino de endurance.',['BELL16']],
+            ['lim','A faixa individual (média dos últimos 60 dias ± 1 desvio-padrão) é um critério deste app; não vem de um estudo específico.'],
+            ['lim','Um valor fora da faixa não é diagnóstico. Se algo persistir ou preocupar, procure um profissional de saúde.']],
+    rel:[['obs','Compare com a carga (seção 1), o sono (seção 3) e a FC de repouso (seção 5). A seção 7 mostra a relação nos seus dados.'],
+         ['lim','Se a VFC vem de um Garmin, ela é medida durante o sono (informação do fabricante) por sensor óptico de pulso; estudos comparam esse tipo de medida com ECG, e o resultado depende do aparelho e de usá-lo corretamente.',['GARM','WEAR25']]]
+  }));
+  return s;
+}
+
+function secFC(){
+  var s=secao('5. FC de repouso','Valor diário, média de 7 dias e a sua faixa individual.');
+  var g=el('div','sd-cards'); g.appendChild(cartao('FC de repouso',series.fcRep,0,'bpm')); s.appendChild(g);
+  var fx=faixa(series.fcRep), mm7=mmSerie(series.fcRep,7,MIN7);
+  s.appendChild(grafico({aria:'FC de repouso',datas:datasJ(),
+    faixa: fx? {lo:fx.lo,hi:fx.hi,nome:'Faixa individual (média 60d ± 1 DP)',casas:0,cor:CORES.s1}:null,
+    series:[{nome:'FC de repouso',cor:CORES.s1,tipo:'linha',dados:fatia(series.fcRep),casas:0,un:'bpm',fino:true},
+            {nome:'Média móvel 7d',cor:CORES.s2,tipo:'linha',dados:fatia(mm7),casas:0,un:'bpm'}]}));
+  if(!fx) s.appendChild(el('p','sd-nota','Faixa individual: precisa de ao menos '+MIN60+' dias com FC de repouso nos últimos 60.'));
+  var u=ultimoValido(series.fcRep);
+  s.appendChild(entenda({
+    oque:[['obs', u? 'Último valor: '+fmt(u.v,0)+' bpm em '+ddmm(S.DIAS[u.i])+'.' : 'Sem valor de FC de repouso no histórico.']],
+    mede:[['ref','Medidas de FC em repouso, durante o exercício submáximo e na recuperação despertam interesse para monitorar fadiga, forma física e desempenho.',['BUCH14']]],
+    interp:[['ref','O treino de endurance reduz a FC de repouso e a submáxima.',['BORR08']],
+            ['lim','Sem referência confiável para dizer "quantos bpm acima do normal é preocupante", o app só mostra a sua faixa individual (média de 60 dias ± 1 desvio-padrão), um critério do app.'],
+            ['lim','O valor depende de o dispositivo medir em condição de repouso de verdade; dias sem medição ficam sem dado.']],
+    rel:[['ref','Medidas de FC não informam todos os aspectos de fadiga e desempenho; combine com VFC, sono e carga.',['BUCH14']]]
+  }));
+  return s;
+}
+
+function secReadiness(){
+  var n=cont(fatia(series.readiness));
+  if(!n){
+    var s=el('section','sd-sec sd-sec-mini');
+    s.appendChild(el('p','sd-nota','6. Readiness: seção oculta porque o campo (readiness) veio vazio em todo o período selecionado. Se o dispositivo ou você passarem a enviá-lo ao Intervals, ela aparece sozinha.'));
+    return s;
+  }
+  var s2=secao('6. Readiness','Valor diário informado ao Intervals.');
+  var g=el('div','sd-cards'); g.appendChild(cartao('Readiness',series.readiness,0)); s2.appendChild(g);
+  s2.appendChild(grafico({aria:'Readiness',datas:datasJ(),series:[{nome:'Readiness',cor:CORES.s1,tipo:'linha',dados:fatia(series.readiness),casas:0}]}));
+  s2.appendChild(entenda({
+    oque:[['obs','Valor do campo readiness exatamente como veio do Intervals.']],
+    mede:[['lim','Não foi confirmado como esse número é calculado nem qual é a escala; pode vir de um dispositivo ou de lançamento manual.']],
+    interp:[['ref','O consenso sobre recuperação enfatiza que respostas à carga e à recuperação variam entre pessoas e de um dia para outro na mesma pessoa; por isso o app compara você com você mesmo.',['KELL18']],
+            ['lim','Sem referência confiável para classificar valores como "bom" ou "ruim", o app não faz essa classificação.']],
+    rel:[['obs','Compare com a VFC e o sono nos mesmos dias.']]
+  }));
+  return s2;
+}
+
+function pares(xs,ys){ /* dia d (x) × dia d+1 (y), só dentro da janela de visualização */
+  var P=[], D=S.DIAS, j=janela();
+  for(var i=j.ini;i<D.length-1;i++){ var x=xs[i], y=ys[i+1]; if(ehNum(x)&&ehNum(y)) P.push({x:x,y:y,rot:ddmm(D[i])+' → '+ddmm(D[i+1])}); }
+  return P;
+}
+function blocoCorr(titulo, P, xlab, ylab, cx, cy, aria){
+  var w=el('div'); w.appendChild(el('h4','sd-h4',titulo));
+  var r=pearson(P.map(function(p){return p.x;}), P.map(function(p){return p.y;}));
+  var info=el('p','sd-corr'); info.appendChild(document.createTextNode('Correlação (Pearson) r = ')); info.appendChild(el('b',null, r==null?'—':fmt(r,2))); info.appendChild(document.createTextNode(' · n = '+P.length+' dias'));
+  w.appendChild(info);
+  if(P.length<30) w.appendChild(el('p','sd-aviso','⚠ amostra pequena (n < 30): o valor de r pode variar muito com poucos dias.'));
+  w.appendChild(dispersao({pontos:P,xlab:xlab,ylab:ylab,cx:cx,cy:cy,aria:aria}));
+  return w;
+}
+function secRelacoes(){
+  var s=secao('7. Relações nos seus dados','Cada ponto é um dia seu. Só entram dias com os dois valores.');
+  var P1=pares(series.tssDia, series.hrv), P2=pares(series.sono, series.hrv);
+  s.appendChild(blocoCorr('Carga do dia (TSS) × VFC do dia seguinte', P1, 'TSS do dia', 'VFC do dia seguinte (ms)', 0, 0, 'Dispersão TSS do dia versus VFC do dia seguinte'));
+  s.appendChild(blocoCorr('Horas de sono × VFC do dia seguinte', P2, 'Horas de sono', 'VFC do dia seguinte (ms)', 1, 0, 'Dispersão horas de sono versus VFC do dia seguinte'));
+  s.appendChild(entenda({
+    oque:[['obs','Gráficos de dispersão com o coeficiente de correlação de Pearson (r), que vai de −1 a +1, e o número de dias (n).']],
+    mede:[['obs','Mede se, nos seus dados, dias com mais carga (ou mais sono) costumam vir antes de VFC mais alta ou mais baixa. Não mede causa.']],
+    interp:[['ref','As respostas à carga, ao sono e à recuperação variam entre pessoas e na mesma pessoa; por isso o consenso recomenda monitoramento individual.',['KELL18']],
+            ['lim','Correlação não prova que uma coisa causa a outra; outros fatores (estresse, álcool, doença, horário da medição) também mexem na VFC.'],
+            ['lim','No gráfico de carga, entram só dias com atividade registrada; dia sem atividade não é tratado como zero. Isso deixa de fora os dias de descanso.'],
+            ['lim','A data atribuída ao sono e à VFC é a do registro no Intervals; o app não confirmou se a noite pertence à data anterior ou à do próprio registro. O cruzamento "dia → dia seguinte" segue a escolha do painel.'],
+            ['lim','Com menos de 30 dias o app avisa "amostra pequena": r varia muito com poucos pontos. O limite de 30 é um critério do app.']],
+    rel:[['obs','Estes cruzamentos ligam as seções 1 (carga), 3 (sono) e 4 (VFC).']]
+  }));
+  return s;
+}
+
+/* ---------- padrões (regras simples e transparentes) ---------- */
+function diasSeguidosFim(cond){ var n=0; for(var i=cond.length-1;i>=0;i--){ if(cond[i]) n++; else break; } return n; }
+function secPadroes(){
+  var s=secao('8. Padrões','Regras fixas e visíveis. Nada de texto "inteligente": cada item mostra a regra que o gerou.');
+  var itens=[], checadas=[];
+  /* R1 VFC fora da faixa por 3+ dias */
+  (function(){
+    var fx=faixa(series.hrv), m7=mmSerie(series.hrv,7,MIN7), regra='Regra: média móvel de 7 dias da VFC abaixo da faixa individual (média 60d − 1 DP) por '+LIM_PADRAO_DIAS+' ou mais dias seguidos, até hoje.';
+    checadas.push(regra);
+    if(!fx) return;
+    var cond=m7.map(function(v){ return ehNum(v) && v<fx.lo; }), n=diasSeguidosFim(cond);
+    if(n>=LIM_PADRAO_DIAS) itens.push([regra, 'Resultado: '+n+' dias seguidos. Média 7d atual '+fmt(m7[m7.length-1],0)+' ms; limite inferior da faixa '+fmt(fx.lo,0)+' ms.']);
+  })();
+  /* R2 FC repouso acima da faixa */
+  (function(){
+    var fx=faixa(series.fcRep), m7=mmSerie(series.fcRep,7,MIN7), regra='Regra: média móvel de 7 dias da FC de repouso acima da faixa individual (média 60d + 1 DP) por '+LIM_PADRAO_DIAS+' ou mais dias seguidos, até hoje.';
+    checadas.push(regra);
+    if(!fx) return;
+    var cond=m7.map(function(v){ return ehNum(v) && v>fx.hi; }), n=diasSeguidosFim(cond);
+    if(n>=LIM_PADRAO_DIAS) itens.push([regra, 'Resultado: '+n+' dias seguidos. Média 7d atual '+fmt(m7[m7.length-1],0)+' bpm; limite superior da faixa '+fmt(fx.hi,0)+' bpm.']);
+  })();
+  /* R3 sono < 7h */
+  (function(){
+    var regra='Regra: média das noites dos últimos 7 dias abaixo de 7 h (referência AASM/SRS para adultos), com ao menos '+MIN7+' noites com dado.';
+    checadas.push(regra);
+    var m=mm(series.sono, series.sono.length-1, 7, MIN7);
+    if(ehNum(m) && m<7) itens.push([regra,'Resultado: média de '+fmt(m,1)+' h.']);
+  })();
+  /* R4 CTL variou >= 5 pontos em 28 dias */
+  (function(){
+    var regra='Regra: CTL de hoje difere em 5 pontos ou mais do CTL de 28 dias atrás (limite de 5 pontos é um critério do app).';
+    checadas.push(regra);
+    var n=series.ctl.length, a=series.ctl[n-1], b=series.ctl[n-29];
+    if(ehNum(a)&&ehNum(b)&&Math.abs(a-b)>=5) itens.push([regra,'Resultado: CTL foi de '+fmt(b,1)+' para '+fmt(a,1)+' ('+(a-b>0?'+':'')+fmt(a-b,1)+' pontos em 4 semanas).']);
+  })();
+  /* R5 7+ dias seguidos com atividade */
+  (function(){
+    var regra='Regra: 7 ou mais dias seguidos, até hoje, com ao menos uma atividade registrada (limite de 7 é um critério do app).';
+    checadas.push(regra);
+    var cond=S.DIAS.map(function(d){ return !!(S.A[d]&&S.A[d].length); }), n=diasSeguidosFim(cond);
+    if(n>=7) itens.push([regra,'Resultado: '+n+' dias seguidos com atividade.']);
+  })();
+  if(!itens.length) s.appendChild(el('p','sd-nota','Nenhuma das regras abaixo foi acionada com os dados atuais.'));
+  itens.forEach(function(it){ var c=el('div','sd-pad'); c.appendChild(el('b',null,it[1])); c.appendChild(el('div','sd-pad-r',it[0])); s.appendChild(c); });
+  var d=el('details','sd-ent'); d.appendChild(el('summary',null,'Regras verificadas ('+checadas.length+')'));
+  checadas.forEach(function(r){ var p=el('p','sd-fr'); var tg=el('span','sd-tg','🟧'); tg.title=TAG.lim[1]; p.appendChild(tg); p.appendChild(document.createTextNode(' '+r)); d.appendChild(p); });
+  d.appendChild(el('p','sd-fr','Os limites numéricos (3 dias, 7 dias, 5 pontos, ±1 DP) são critérios do app, não valores de diretrizes. Este painel é educativo e não substitui avaliação profissional.'));
+  s.appendChild(d);
+  return s;
+}
+
+/* ---------- tela ---------- */
+function status(msg, tipo){ var e=$('saudeStatus'); if(!e) return; e.textContent=msg||''; e.className='sd-status'+(tipo?' '+tipo:''); }
+
+function desenhar(){
+  larguraAnt=root.clientWidth;
+  root.textContent='';
+  if(!S.carregado){ return; }
+  construirSeries();
+  var aviso=el('div','sd-leg-tags');
+  ['obs','ref','lim'].forEach(function(k){ var sp=el('span','sd-leg-it'); sp.appendChild(el('span','sd-tg',TAG[k][0])); sp.appendChild(document.createTextNode(' '+TAG[k][1])); aviso.appendChild(sp); });
+  root.appendChild(aviso);
+  if(!Object.keys(S.W).length && !Object.keys(S.A).length){
+    root.appendChild(el('p','sd-vazio','Ainda não há dados. Toque em "Atualizar do Intervals" para buscar os últimos 180 dias.'));
+    return;
+  }
+  [secCarga, secVolume, secSono, secVFC, secFC, secReadiness, secRelacoes, secPadroes].forEach(function(f){
+    try{ root.appendChild(f()); }catch(e){ console.error('saude', f.name, e); root.appendChild(el('p','sd-vazio','Não foi possível montar esta seção: '+e.message)); }
+  });
+}
+
+async function carregar(){
+  if(!cad.user){ status('Entre na sua conta para ver esta aba.'); return; }
+  status('Carregando…');
+  montarDias();
+  var uid=cad.user.id, desde=S.DIAS[0];
+  var rw=await cad.sb.from('saude_wellness').select('dia,dados').eq('usuario_id',uid).gte('dia',desde).order('dia',{ascending:true}).limit(1000);
+  var ra=await cad.sb.from('saude_atividades').select('dia,dados').eq('usuario_id',uid).gte('dia',desde).order('dia',{ascending:true}).limit(1000);
+  var rs=await cad.sb.from('saude_sync').select('ultimo_sync').eq('usuario_id',uid).maybeSingle();
+  if(rw.error||ra.error){ status('Erro ao ler o cache: '+((rw.error||ra.error).message)+'. As tabelas já foram criadas no Supabase?','error'); return; }
+  S.W={}; (rw.data||[]).forEach(function(r){ S.W[String(r.dia).slice(0,10)]=r.dados; });
+  S.A={}; (ra.data||[]).forEach(function(r){ var d=String(r.dia).slice(0,10); (S.A[d]=S.A[d]||[]).push(r.dados); });
+  S.ult = rs && rs.data ? rs.data.ultimo_sync : null;
+  S.carregado=true;
+  status(S.ult? 'Última atualização do Intervals: '+new Date(S.ult).toLocaleString('pt-BR') : 'Ainda não sincronizado.');
+  desenhar();
+}
+
+async function chamar(acao, extra){
+  var body=Object.assign({acao:acao}, extra||{});
+  var r=await cad.sb.functions.invoke('intervals-saude',{body:body});
+  if(r.error){ var msg=r.error.message||'erro'; try{ if(r.error.context&&r.error.context.json){ var j=await r.error.context.json(); if(j&&j.error) msg=j.error; } }catch(e){} throw new Error(msg); }
+  if(r.data&&r.data.error) throw new Error(r.data.error);
+  return r.data;
+}
+
+async function atualizar(){
+  if(S.ocupado||!cad.user) return; S.ocupado=true; var b=$('saudeAtualizar'); if(b) b.disabled=true;
+  try{
+    status('Buscando no Intervals.icu…');
+    var dias = Object.keys(S.W).length? 30 : 180;
+    var r=await chamar('sincronizar',{dias:dias});
+    status('Gravado: '+r.wellness+' dias de wellness e '+r.atividades+' atividades.'+(r.descartadas&&(r.descartadas.wellness_sem_dia||r.descartadas.atividades_sem_dia_ou_id)?' (Descartadas por falta de data/id: '+r.descartadas.wellness_sem_dia+' wellness, '+r.descartadas.atividades_sem_dia_ou_id+' atividades.)':''));
+    await carregar();
+  }catch(e){ status('Não foi possível atualizar: '+e.message,'error'); }
+  finally{ S.ocupado=false; if(b) b.disabled=false; }
+}
+
+async function verificar(){
+  var pre=$('saudeCampos'); pre.style.display='block'; pre.textContent='Consultando…';
+  try{
+    var r=await chamar('descobrir');
+    var linhas=['Janela: '+r.janela.de+' a '+r.janela.ate,'','WELLNESS ('+r.wellness.linhas+' linhas) — campos que vieram preenchidos:'];
+    Object.keys(r.wellness.campos_preenchidos).sort().forEach(function(k){ linhas.push('  '+k+' : '+r.wellness.campos_preenchidos[k]); });
+    linhas.push('','ATIVIDADES ('+r.atividades.linhas+' linhas) — campos preenchidos:');
+    Object.keys(r.atividades.campos_preenchidos).sort().forEach(function(k){ linhas.push('  '+k+' : '+r.atividades.campos_preenchidos[k]); });
+    linhas.push('','Forma de icu_zone_times: '+JSON.stringify(r.forma_icu_zone_times));
+    linhas.push('','O app usa estes nomes (editáveis em CAMPOS no código):');
+    ['w','a'].forEach(function(g){ Object.keys(CAMPOS[g]).forEach(function(k){ var nome=CAMPOS[g][k], src=g==='w'?r.wellness.campos_preenchidos:r.atividades.campos_preenchidos; linhas.push('  '+(g==='w'?'wellness':'atividade')+'.'+k+' → '+nome+(nome in src?'  ✔ veio':'  ✘ NÃO veio preenchido')); }); });
+    pre.textContent=linhas.join('\n');
+  }catch(e){ pre.textContent='Erro: '+e.message; }
+}
+
+async function apagar(){
+  if(!cad.user) return;
+  if(!window.confirm('Apagar do app todos os dados de saúde guardados (wellness e atividades em cache)? Os dados originais no Intervals.icu não são afetados.')) return;
+  var uid=cad.user.id;
+  var a=await cad.sb.from('saude_wellness').delete().eq('usuario_id',uid);
+  var b=await cad.sb.from('saude_atividades').delete().eq('usuario_id',uid);
+  var c=await cad.sb.from('saude_sync').delete().eq('usuario_id',uid);
+  var err=a.error||b.error||c.error;
+  if(err){ status('Não foi possível apagar: '+err.message,'error'); return; }
+  S.W={}; S.A={}; S.ult=null; status('Dados de saúde apagados do app.'); desenhar();
+}
+
+async function entrar(){
+  if(!cad.user){ status('Entre na sua conta para ver esta aba.'); return; }
+  var p=await cad.sb.from('usuarios').select('intervals_athlete_id').eq('id',cad.user.id).maybeSingle();
+  var ok=p&&p.data&&p.data.intervals_athlete_id;
+  $('saudeSemIcu').style.display=ok?'none':'block';
+  $('saudeControles').style.display=ok?'flex':'none';
+  if(!ok){ root.textContent=''; status(''); return; }
+  if(!S.carregado) await carregar(); else desenhar();
+}
+
+/* ligações */
+var sel=$('saudePeriodo');
+if(sel) sel.addEventListener('change',function(){ S.periodo=+sel.value; if(S.carregado) desenhar(); });
+if($('saudeAtualizar')) $('saudeAtualizar').addEventListener('click',atualizar);
+if($('saudeVerificar')) $('saudeVerificar').addEventListener('click',verificar);
+if($('saudeApagar')) $('saudeApagar').addEventListener('click',apagar);
+document.querySelectorAll('.nav-btn[data-view="saude"]').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(entrar,150); }); });
+
+var larguraAnt=0, tRz=null;
+if(window.ResizeObserver){ new ResizeObserver(function(){ clearTimeout(tRz); tRz=setTimeout(function(){ var w=root.clientWidth; if(w&&Math.abs(w-larguraAnt)>20&&S.carregado){ larguraAnt=w; desenhar(); } },150); }).observe(root); }
+
+/* para testes */
+window.__saude = { CAMPOS:CAMPOS, mean:mean, sd:sd, pearson:pearson, mm:mm, mmSerie:mmSerie, tendencia:tendencia, faixa:faixa, zonasSeg:zonasSeg, limpa:limpa, S:S, desenhar:desenhar, carregar:carregar, REFS:REFS };
+})();
+
+/* ===== SAÚDE:FIM (js) ===== */
 </script>
 </body>
 </html>
